@@ -26,6 +26,6 @@
         "@ui5/webcomponents-ai": "2.29.0",
         "@ui5/webcomponents-compat": "2.29.0",
         "@ui5/webcomponents-fiori": "2.29.0",
-        "fundamental-styles": "0.42.0"
+        "fundamental-styles": "0.42.3"
     }
 }
