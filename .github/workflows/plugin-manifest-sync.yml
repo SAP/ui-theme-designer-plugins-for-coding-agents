@@ -1,0 +1,48 @@
+name: plugin-manifest-sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-manifest-sync:
+    name: Verify plugin manifests are in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Each plugin ships two manifests: plugin.json (Agent Plugins spec, read by
+      # agent-plugins.org and GitHub Copilot) and .claude-plugin/plugin.json (read by
+      # Claude Code and Anthropic's plugin directory). Apart from the fields listed
+      # below they must be identical.
+      - name: Compare plugin.json with .claude-plugin/plugin.json
+        run: |
+          set -eu
+
+          # The spec schema is closed, so listing fields belong in the Claude copy only.
+          ROOT_ONLY='["$schema"]'
+          CLAUDE_ONLY='["displayName","icon","documentationUrl","supportUrl","privacyPolicyUrl","termsOfServiceUrl"]'
+
+          failed=0
+          for root in plugins/*/plugin.json; do
+            claude="$(dirname "$root")/.claude-plugin/plugin.json"
+            if [ ! -f "$claude" ]; then
+              echo "::error file=$root::missing $claude"
+              failed=1
+              continue
+            fi
+
+            expected=$(jq -S --argjson drop "$ROOT_ONLY" 'del(.[$drop[]])' "$root")
+            actual=$(jq -S --argjson drop "$CLAUDE_ONLY" 'del(.[$drop[]])' "$claude")
+            if [ "$expected" != "$actual" ]; then
+              diff <(echo "$expected") <(echo "$actual") || true
+              echo "::error file=$claude::differs from $root"
+              failed=1
+            fi
+          done
+          exit $failed
