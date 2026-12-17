@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.3](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/compare/v2.0.2...v2.0.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* Add .claude-plugin/plugin.json for Anthropic's plugin directory ([#85](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/issues/85)) ([afe750f](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/commit/afe750f7850ef7cbf71c9aedc52954a0ace9f608))
+* **deps:** bump fundamental-styles from 0.42.0 to 0.42.3 in /plugins/ui-theme-designer/skills/ui-theme-designer-design-tokens in the all-non-major group ([#84](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/issues/84)) ([84a9569](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/commit/84a9569ba96dc7c1502fcc0d9c45358aa4bb8e7a))
+* **deps:** bump the all-non-major group in /plugins/ui-theme-designer/skills/ui-theme-designer-design-tokens with 4 updates ([#81](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/issues/81)) ([911cbb0](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/commit/911cbb0e4eed4e07de4751a5c391873dbdaf1cbb))
+
 ## [2.0.2](https://github.com/SAP/ui-theme-designer-plugins-for-coding-agents/compare/v2.0.1...v2.0.2) (2026-11-20)
 
 
